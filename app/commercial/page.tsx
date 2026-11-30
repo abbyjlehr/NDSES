@@ -32,7 +32,7 @@ export default async function CommercialPage() {
             <div className="card tint">
               <h3>Flexible collection schedules</h3>
               <ul className="check-list compact">
-                {["Monthly", "Every other week", "2 times per week", "3 times per week", "4 times per week", "5 times per week"].map((item) => <li key={item}><Building2 size={16} aria-hidden /> {item}</li>)}
+                {["Monthly", "Every other week", "1 time per week", "2 times per week", "3 times per week", "4 times per week", "5 times per week"].map((item) => <li key={item}><Building2 size={16} aria-hidden /> {item}</li>)}
               </ul>
             </div>
           </div>

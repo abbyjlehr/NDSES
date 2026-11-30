@@ -101,7 +101,7 @@ function ndses_page_sections(): array
                 ]],
                 'schedules' => ['label' => 'Collection Schedules', 'fields' => [
                     'heading' => ['text', 'Box heading', 'Flexible collection schedules'],
-                    'list' => ['list', 'Schedules (one per line)', ['Monthly', 'Every other week', '2 times per week', '3 times per week', '4 times per week', '5 times per week']],
+                    'list' => ['list', 'Schedules (one per line)', ['Monthly', 'Every other week', '1 time per week', '2 times per week', '3 times per week', '4 times per week', '5 times per week']],
                 ]],
                 'containers' => ['label' => 'Container Options', 'fields' => [
                     'heading' => ['text', 'Heading', 'Find the right size dumpster for your business', 'The container cards come from Commercial Containers in the left menu.'],
@@ -127,6 +127,7 @@ function ndses_page_sections(): array
                 'sizes' => ['label' => 'Size Guide', 'fields' => [
                     'heading' => ['text', 'Heading', 'Find the right size dumpster for you', 'The size cards come from Dumpster Sizes in the left menu.'],
                     'button' => ['text', 'Button text', 'Use Calculator'],
+                    'note' => ['textarea', 'Note under the size cards', 'Dumpster sizes and dimensions may vary by dumpster model.'],
                 ]],
                 'materials' => ['label' => 'Materials', 'fields' => [
                     'accepted_heading' => ['text', 'Accepted heading', 'Accepted Materials'],

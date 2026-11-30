@@ -266,6 +266,21 @@ function ndses_get_communities(): array
         }
     }
 
+    // Hide downloads for past years: a document whose title starts with a
+    // year (e.g. "2026 Service Schedule Calendar") drops off on January 1 of
+    // the following year, using the site's timezone. Untitled-by-year
+    // documents (flyers, guides) always show.
+    $current_year = (int) wp_date('Y');
+    foreach ($communities as $slug => $community) {
+        if (empty($community['documents'])) {
+            continue;
+        }
+        $communities[$slug]['documents'] = array_values(array_filter(
+            $community['documents'],
+            static fn ($document) => !preg_match('/^(\d{4})\b/', (string) ($document['title'] ?? ''), $match) || (int) $match[1] >= $current_year
+        ));
+    }
+
     return $communities;
 }
 

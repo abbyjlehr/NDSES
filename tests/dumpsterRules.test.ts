@@ -12,9 +12,12 @@ describe("dumpster recommendations", () => {
     }
   });
 
-  it("recommends the separate 10 and 12 yard sizes", () => {
-    expect(slugs("Home/Garage Cleanout", "Mixed Household Trash")).toEqual(["10-yard", "12-yard"]);
-    expect(slugs("Bathroom/Kitchen Demo", "Construction Debris")).toEqual(["12-yard", "15-yard"]);
-    expect(slugs("Concrete, Dirt, and Rocks", "Other Heavy Materials")).toEqual(["10-yard"]);
+  it("uses the NDS default size for each project", () => {
+    expect(slugs("Home/Garage Cleanout", "Mixed Household Trash")).toEqual(["20-yard"]);
+    expect(slugs("Home Remodel", "Construction Debris")).toEqual(["30-yard"]);
+    expect(slugs("Bathroom/Kitchen Demo", "Construction Debris")).toEqual(["15-yard"]);
+    expect(slugs("Roofing/Siding Teardown", "Construction Debris")).toEqual(["20-yard"]);
+    expect(slugs("Concrete, Dirt, and Rocks", "Other Heavy Materials")).toEqual(["10-yard", "12-yard"]);
+    expect(slugs("Other", "Wood")).toEqual(["20-yard"]);
   });
 });

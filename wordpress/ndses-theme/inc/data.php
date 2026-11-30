@@ -81,7 +81,7 @@ function ndses_data(): array
         'pages' => [
             'home' => [
                 'eyebrow' => 'Southern Wisconsin Waste Management',
-                'heading' => 'Reliable local trash, recycling, and dumpster service',
+                'heading' => 'Reliable, locally owned trash, recycling, and dumpster service',
                 'description' => 'A local waste management provider in Southern Wisconsin, delivering honest, reliable, and environmentally conscious solutions to individuals, businesses, and communities.',
                 'image' => 'home-page-01-ea0d03de5d.png',
             ],
@@ -159,6 +159,8 @@ function ndses_data(): array
         'communities' => [
             'town-of-walworth' => array_merge(ndses_community_seed('Town of Walworth', 'Town', 'Thursday', 'Weekly', 'Every Other Week (see the service calendar below)', 'We will collect up to the equivalent of four 32-gallon cans each week for both trash and recycle.', $mission, $accepted_recycling, $recycling_not_accepted, $recycling_never, $bulk_accepted, $bulk_not), [
                 'documents' => [
+                    ['title' => '2027 Collection Schedule Calendar', 'url' => ndses_asset('calendars-2027/walworth-collection-schedule-2027.png')],
+                    ['title' => '2027 Service Schedule Calendar', 'url' => ndses_asset('calendars-2027/nds-service-schedule-2027.png')],
                     ['title' => '2026 Collection Schedule Calendar', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/walworth-1.webp'],
                     ['title' => '2026 Service Schedule Calendar', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/walworth-2.webp'],
                     ['title' => 'Resident Flyer - Welcome & Bulk Item Guidelines', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/walworth-3.webp'],
@@ -167,21 +169,25 @@ function ndses_data(): array
             ]),
             'town-of-delavan' => array_merge(ndses_community_seed('Town of Delavan', 'Town', 'Monday', 'Weekly, Every Other Week, Monthly', 'Weekly, Every Other Week, Monthly', 'We will collect up to the equivalent of three 32-gallon cans each week for both trash and recycle.', $mission, $accepted_recycling, $recycling_not_accepted, $recycling_never, $bulk_accepted, $bulk_not), [
                 'documents' => [
+                    ['title' => '2027 Service Schedule Calendar', 'url' => ndses_asset('calendars-2027/nds-service-schedule-2027.png')],
                     ['title' => '2026 Service Schedule Calendar', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/nds-service-schedule-2026.png'],
                 ],
             ]),
             'city-of-delavan' => array_merge(ndses_community_seed('City of Delavan', 'City', 'Wednesday', 'Weekly, Every Other Week, Monthly', 'Weekly, Every Other Week, Monthly', 'We will collect up to the equivalent of three 32-gallon cans each week for both trash and recycle.', $mission, $accepted_recycling, $recycling_not_accepted, $recycling_never, $bulk_accepted, $bulk_not), [
                 'documents' => [
+                    ['title' => '2027 Service Schedule Calendar', 'url' => ndses_asset('calendars-2027/nds-service-schedule-2027.png')],
                     ['title' => '2026 Service Schedule Calendar', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/nds-service-schedule-2026.png'],
                 ],
             ]),
             'town-of-darien' => array_merge(ndses_community_seed('Town of Darien', 'Town', 'Tuesday', 'Weekly, Every Other Week, Monthly', 'Weekly, Every Other Week, Monthly', 'We will collect up to the equivalent of three 32-gallon cans each week for both trash and recycle.', $mission, $accepted_recycling, $recycling_not_accepted, $recycling_never, $bulk_accepted, $bulk_not), [
                 'documents' => [
+                    ['title' => '2027 Service Schedule Calendar', 'url' => ndses_asset('calendars-2027/nds-service-schedule-2027.png')],
                     ['title' => '2026 Service Schedule Calendar', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/nds-service-schedule-2026.png'],
                 ],
             ]),
             'town-of-sharon' => array_merge(ndses_community_seed('Town of Sharon', 'Town', 'Tuesday', 'Weekly, Every Other Week, Monthly', 'Weekly, Every Other Week, Monthly', 'We will collect up to the equivalent of three 32-gallon cans each week for both trash and recycle.', $mission, $accepted_recycling, $recycling_not_accepted, $recycling_never, $bulk_accepted, $bulk_not), [
                 'documents' => [
+                    ['title' => '2027 Service Schedule Calendar', 'url' => ndses_asset('calendars-2027/nds-service-schedule-2027.png')],
                     ['title' => '2026 Service Schedule Calendar', 'url' => 'https://ndses.flywheelsites.com/wp-content/uploads/2026/09/nds-service-schedule-2026.png'],
                 ],
             ]),
