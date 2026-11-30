@@ -31,6 +31,16 @@ function ndses_render_hero(?string $slug = null): void
         $height = 941;
         $image_alt = 'NDS Environmental Solutions garbage truck on a street in Delavan';
     }
+
+    // Commercial: the rear-load dumpster photo NDS asked for (website
+    // feedback, Nov 2026) replaces whatever Hero image is set in wp-admin.
+    // To let wp-admin control this image again, delete this block.
+    if ($slug === 'commercial') {
+        $image_url = ndses_asset('commercial-rear-load-dumpster.jpg');
+        $width = 1506;
+        $height = 941;
+        $image_alt = 'Green rear-load commercial dumpster beside a brick building';
+    }
     ?>
     <section class="hero-section<?php echo $is_home ? ' hero-section--home' : ''; ?>">
         <div class="container hero-grid<?php echo $image_url ? '' : ' hero-grid--no-media'; ?>">
