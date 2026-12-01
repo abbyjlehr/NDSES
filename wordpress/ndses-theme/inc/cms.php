@@ -253,23 +253,19 @@ function ndses_get_announcement(): string
  */
 function ndses_get_communities(): array
 {
-    $communities = ndses_data()['communities'];
-    foreach (ndses_cms_posts('community') as $post) {
-        if (!isset($communities[$post->post_name])) {
-            continue;
-        }
-        foreach (['service_day', 'trash_schedule', 'recycling_schedule'] as $key) {
-            $value = trim((string) ndses_acf($key, $post->ID));
-            if ($value !== '') {
-                $communities[$post->post_name][$key] = $value;
-            }
-        }
-    }
+    static $communities = null;
 
-    // Hide downloads for past years: a document whose title starts with a
-    // year (e.g. "2026 Service Schedule Calendar") drops off on January 1 of
-    // the following year, using the site's timezone. Untitled-by-year
-    // documents (flyers, guides) always show.
+    return $communities ??= ndses_hide_past_year_documents(ndses_build_communities());
+}
+
+/**
+ * Hide downloads for past years: a document whose title starts with a year
+ * (e.g. "2026 Service Schedule Calendar") drops off on January 1 of the
+ * following year, using the site's timezone. Documents without a leading
+ * year (flyers, guides) always show.
+ */
+function ndses_hide_past_year_documents(array $communities): array
+{
     $current_year = (int) wp_date('Y');
     foreach ($communities as $slug => $community) {
         if (empty($community['documents'])) {
