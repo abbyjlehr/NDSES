@@ -260,15 +260,16 @@
     let config = {};
     try { config = JSON.parse(calculator.dataset.calculatorConfig || '{}'); } catch (e) { config = {}; }
     const rules = config.rules && Object.keys(config.rules).length ? config.rules : {
-      'Home/Garage Cleanout': '10 Yard Dumpster',
-      'Home Remodel': '15 Yard Dumpster',
-      'Bathroom/Kitchen Demo': '12 Yard Dumpster',
+      // Defaults set by NDS (website feedback, Nov 2026).
+      'Home/Garage Cleanout': '20 Yard Dumpster',
+      'Home Remodel': '30 Yard Dumpster',
+      'Bathroom/Kitchen Demo': '15 Yard Dumpster',
       'Roofing/Siding Teardown': '20 Yard Dumpster',
-      'Concrete, Dirt, and Rocks': '10 Yard Dumpster',
+      'Concrete, Dirt, and Rocks': '10 or 12 Yard Dumpster',
       Other: '20 Yard Dumpster',
     };
     const heavyLabel = config.heavy || 'Other Heavy Materials';
-    const heavySize = config.heavySize || '10 Yard Dumpster';
+    const heavySize = config.heavySize || '10 or 12 Yard Dumpster';
     const heavyNote = config.heavyNote || '';
     const resultTextFull = config.resultText || 'This size is a good starting point for your selected project. NDS can confirm final sizing, material restrictions, and availability when you request a quote.';
     const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);

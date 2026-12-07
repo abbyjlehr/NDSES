@@ -8,6 +8,7 @@
             <?php ndses_button(ndses_sec('sizes', 'button', 'dumpster-rentals'), home_url('/dumpster-calculator/'), 'button button-secondary'); ?>
         </div>
         <?php ndses_render_dumpster_cards(); ?>
+        <p class="small-note size-disclaimer"><?php echo esc_html(ndses_sec('sizes', 'note', 'dumpster-rentals')); ?></p>
     </div>
 </section>
 <section class="section soft-section" id="materials">

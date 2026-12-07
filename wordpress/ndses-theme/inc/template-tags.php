@@ -34,6 +34,7 @@ function ndses_render_hero(?string $slug = null): void
         $height = 941;
         $image_alt = 'NDS Environmental Solutions garbage truck on a street in Delavan';
     }
+
     ?>
     <section class="hero-section<?php echo $is_home ? ' hero-section--home' : ''; ?>">
         <div class="container hero-grid<?php echo $image_url ? '' : ' hero-grid--no-media'; ?>">

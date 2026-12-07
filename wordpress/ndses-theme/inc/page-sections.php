@@ -118,7 +118,7 @@ function ndses_page_sections(): array
                 ]],
                 'schedules' => ['label' => 'Collection Schedules', 'fields' => [
                     'heading' => ['text', 'Box heading', 'Flexible collection schedules'],
-                    'list' => ['list', 'Schedules (one per line)', ['Monthly', 'Every other week', '2 times per week', '3 times per week', '4 times per week', '5 times per week']],
+                    'list' => ['list', 'Schedules (one per line)', ['Monthly', 'Every other week', '1 time per week', '2 times per week', '3 times per week', '4 times per week', '5 times per week']],
                 ]],
                 'containers' => ['label' => 'Container Options', 'fields' => [
                     'heading' => ['text', 'Heading', 'Find the right size dumpster for your business', 'The container cards come from Commercial Containers in the left menu.'],
@@ -144,6 +144,7 @@ function ndses_page_sections(): array
                 'sizes' => ['label' => 'Size Guide', 'fields' => [
                     'heading' => ['text', 'Heading', 'Find the right size dumpster for you', 'The size cards come from Dumpster Sizes in the left menu.'],
                     'button' => ['text', 'Button text', 'Use Calculator'],
+                    'note' => ['textarea', 'Note under the size cards', 'Dumpster sizes and dimensions may vary by dumpster model.'],
                 ]],
                 'materials' => ['label' => 'Materials', 'fields' => [
                     'accepted_heading' => ['text', 'Accepted heading', 'Accepted Materials'],
@@ -175,11 +176,11 @@ function ndses_page_sections(): array
                     'address_label' => ['text', 'Address label', 'Service address'],
                     'address_placeholder' => ['text', 'Address box hint', 'Enter service address', 'The grey hint inside the empty address box.'],
                     'project_label' => ['text', 'Project label', 'Project type'],
-                    'projects' => ['list', 'Projects and the size each one suggests', ['Home/Garage Cleanout = 10 Yard Dumpster', 'Home Remodel = 15 Yard Dumpster', 'Bathroom/Kitchen Demo = 12 Yard Dumpster', 'Roofing/Siding Teardown = 20 Yard Dumpster', 'Concrete, Dirt, and Rocks = 10 Yard Dumpster', 'Other = 20 Yard Dumpster'], 'One project per line, written as Project = Size. The size must match a Dumpster Sizes title exactly, e.g. 15 Yard Dumpster.'],
+                    'projects' => ['list', 'Projects and the size each one suggests', ['Home/Garage Cleanout = 20 Yard Dumpster', 'Home Remodel = 30 Yard Dumpster', 'Bathroom/Kitchen Demo = 15 Yard Dumpster', 'Roofing/Siding Teardown = 20 Yard Dumpster', 'Concrete, Dirt, and Rocks = 10 or 12 Yard Dumpster', 'Other = 20 Yard Dumpster'], 'One project per line, written as Project = Size. The size must match a Dumpster Sizes title exactly, e.g. 15 Yard Dumpster.'],
                     'materials_label' => ['text', 'Materials label', 'Materials'],
                     'materials' => ['list', 'Materials checkboxes', ['Mixed Household Trash', 'Construction Debris', 'Wood'], 'One per line. These are for the visitor\'s reference and don\'t change the suggestion.'],
                     'heavy_label' => ['text', 'Heavy materials checkbox', 'Other Heavy Materials', 'The last checkbox. Ticking it always suggests the heavy-load size below.'],
-                    'heavy_size' => ['text', 'Heavy-load size', '10 Yard Dumpster', 'Must match a Dumpster Sizes title exactly.'],
+                    'heavy_size' => ['text', 'Heavy-load size', '10 or 12 Yard Dumpster', 'Must match a Dumpster Sizes title exactly.'],
                     'heavy_note' => ['textarea', 'Heavy-load note', 'Heavy materials (concrete, dirt, roofing tear-off, etc.) hit a dumpster’s weight limit well before it fills up, so we cap the recommended size for heavy loads regardless of project type.', 'Added to the result when the heavy box is ticked.'],
                     'result_text' => ['textarea', 'Result text', 'This size is a good starting point for your selected project. NDS can confirm final sizing, material restrictions, and availability when you request a quote.', 'Shown under the suggested size after a visitor clicks the button.'],
                     'submit' => ['text', 'Button text', 'Recommend a Size'],

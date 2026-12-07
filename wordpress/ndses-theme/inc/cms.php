@@ -255,7 +255,29 @@ function ndses_get_communities(): array
 {
     static $communities = null;
 
-    return $communities ??= ndses_build_communities();
+    return $communities ??= ndses_hide_past_year_documents(ndses_build_communities());
+}
+
+/**
+ * Hide downloads for past years: a document whose title starts with a year
+ * (e.g. "2026 Service Schedule Calendar") drops off on January 1 of the
+ * following year, using the site's timezone. Documents without a leading
+ * year (flyers, guides) always show.
+ */
+function ndses_hide_past_year_documents(array $communities): array
+{
+    $current_year = (int) wp_date('Y');
+    foreach ($communities as $slug => $community) {
+        if (empty($community['documents'])) {
+            continue;
+        }
+        $communities[$slug]['documents'] = array_values(array_filter(
+            $community['documents'],
+            static fn ($document) => !preg_match('/^(\d{4})\b/', (string) ($document['title'] ?? ''), $match) || (int) $match[1] >= $current_year
+        ));
+    }
+
+    return $communities;
 }
 
 /** Commercial containers: [['name', 'body', 'dimensions', 'capacity', 'image', 'ideal'], ...]. */

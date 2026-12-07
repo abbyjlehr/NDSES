@@ -114,7 +114,7 @@ export const homePage: CMSPage = {
   slug: "home",
   hero: {
     eyebrow: "Southern Wisconsin Waste Management",
-    heading: "Reliable local trash, recycling, and dumpster service",
+    heading: "Reliable, locally owned trash, recycling, and dumpster service",
     description: "A local waste management provider in Southern Wisconsin, delivering honest, reliable, and environmentally conscious solutions to individuals, businesses, and communities.",
     actions: [
       { label: "Get a Quote", href: "/contact" },

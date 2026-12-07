@@ -2445,3 +2445,7 @@ legend {
     animation-duration: 0.01ms !important;
   }
 }
+
+.size-disclaimer {
+  margin-top: 1.25rem;
+}
