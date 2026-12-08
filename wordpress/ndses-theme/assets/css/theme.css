@@ -1181,10 +1181,13 @@ main:has(> section.soft-section:last-child) + .site-footer .footer-cta {
   object-position: 68% 60%;
 }
 
-@media (min-width: 1100px) {
-  .hero-section--home .hero-media img {
-    aspect-ratio: 5 / 4;
-  }
+/* Home: the truck photo is a wide (~2:1) shot with the truck filling most of
+   the frame. Keep a landscape crop at every width (a squarer box cut off the
+   cab and the rear loader) and centre it on the truck, which sits right of
+   the photo's centre. */
+.hero-section--home .hero-media img {
+  aspect-ratio: 16 / 10;
+  object-position: 80% 50%;
 }
 
 /* Phones: buttons share the first row, the text link sits under them. */
