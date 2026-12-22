@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NDSES CMS Structure
  * Description: Registers NDSES custom post types, ACF options pages, and local field groups.
- * Version: 0.2.6
+ * Version: 0.2.7
  */
 
 if (!defined('ABSPATH')) {
@@ -477,21 +477,97 @@ add_action('rest_api_init', function () {
     ]);
 });
 
-function ndses_payengine_credentials(): ?array
+/** 'live', 'test', or 'unknown', read from a PayEngine key's pk_live_/sk_test_-style prefix. */
+function ndses_payengine_key_mode(string $key): string
 {
-    $secret = ndses_cms_field('payengine_secret_key', 158);
-    // Falls back to the wp_option (set once via WP-CLI during initial setup)
-    // if the ACF Site Settings fields are empty, so an existing deploy keeps
-    // working until someone re-enters these through the admin fields.
-    $api_url = ndses_cms_field('payengine_api_url') ?: get_option('ndses_payengine_api_url');
-    $merchant_id = ndses_cms_field('payengine_merchant_id') ?: get_option('ndses_payengine_merchant_id');
+    return preg_match('/^[ps]k_(live|test)_/', $key, $match) ? $match[1] : 'unknown';
+}
 
-    if (!$secret || !$api_url || !$merchant_id) {
-        return null;
+/**
+ * The one place that decides whether online payments run. Site Settings ->
+ * PayEngine Status is the switch, and the saved keys have to agree with it:
+ *
+ *   Off  -> no payments.
+ *   Test -> only test keys are used, so nothing can charge a real card.
+ *   Live -> test keys are refused, so a customer can't get a "received"
+ *           message for a payment that never happened.
+ *
+ * 'reason' is for staff (Site Settings screen); it never contains a key.
+ */
+function ndses_payengine_config(): array
+{
+    $status = (string) (ndses_cms_field('payengine_status') ?: 'test');
+    // Each falls back to the wp_option (set once via WP-CLI during initial
+    // setup) if its ACF Site Settings field is empty.
+    $value = static fn (string $name): string => trim((string) (ndses_cms_field($name) ?: get_option('ndses_' . $name)));
+    $config = [
+        'enabled' => false,
+        'status' => $status,
+        'reason' => '',
+        'public_key' => $value('payengine_public_key'),
+        'host' => rtrim($value('payengine_host') ?: 'https://console.payengine.dev', '/'),
+        'secret' => trim((string) ndses_cms_field('payengine_secret_key', 158)),
+        'api_url' => rtrim($value('payengine_api_url'), '/'),
+        'merchant_id' => $value('payengine_merchant_id'),
+    ];
+
+    if (!in_array($status, ['test', 'live'], true)) {
+        $config['reason'] = 'Status is set to Off.';
+
+        return $config;
     }
 
-    return ['secret' => $secret, 'api_url' => rtrim((string) $api_url, '/'), 'merchant_id' => $merchant_id];
+    $required = [
+        'public_key' => 'PayEngine Public Key',
+        'secret' => 'PayEngine Secret Key (Pages > Make a Payment)',
+        'api_url' => 'PayEngine Server API URL',
+        'merchant_id' => 'PayEngine Merchant ID',
+    ];
+    $missing = array_filter($required, static fn (string $key): bool => $config[$key] === '', ARRAY_FILTER_USE_KEY);
+    if ($missing) {
+        $config['reason'] = 'Missing: ' . implode(', ', $missing) . '.';
+
+        return $config;
+    }
+
+    foreach (['public_key' => 'Public Key', 'secret' => 'Secret Key'] as $key => $label) {
+        $mode = ndses_payengine_key_mode($config[$key]);
+        if ($status === 'test' && $mode !== 'test') {
+            $config['reason'] = "Status is Test mode, but the {$label} is not a test key.";
+
+            return $config;
+        }
+        if ($status === 'live' && $mode === 'test') {
+            $config['reason'] = "Status is Live, but the {$label} is still a test key.";
+
+            return $config;
+        }
+    }
+
+    $config['enabled'] = true;
+
+    return $config;
 }
+
+function ndses_payengine_credentials(): ?array
+{
+    $config = ndses_payengine_config();
+
+    return $config['enabled'] ? array_intersect_key($config, array_flip(['secret', 'api_url', 'merchant_id'])) : null;
+}
+
+/** Show staff what the PayEngine Status setting is doing right now, on the setting itself. */
+add_filter('acf/load_field/name=payengine_status', function (array $field): array {
+    $field['choices'] = ['placeholder' => 'Off', 'test' => 'Test mode', 'live' => 'Live'];
+    $field['instructions'] = 'Off = the payment page asks customers to call. Test mode = test keys only, no real charges. Live = real cards are charged.';
+    if (is_admin() && !(function_exists('get_current_screen') && get_current_screen()?->post_type === 'acf-field-group')) {
+        $config = ndses_payengine_config();
+        $now = !$config['enabled'] ? 'Payments are OFF. ' . $config['reason'] : ($config['status'] === 'live' ? 'Payments are LIVE. Real cards are charged.' : 'Payments are in TEST mode. No real charges.');
+        $field['instructions'] .= '<br><strong>Right now: ' . esc_html($now) . '</strong>';
+    }
+
+    return $field;
+});
 
 /** Upper bound for a single online payment, as a guard against typos (e.g. 15000 for 150.00). */
 const NDSES_MAX_PAYMENT_AMOUNT = 50000;
