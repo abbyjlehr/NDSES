@@ -349,15 +349,25 @@ The payment page uses a service called PayEngine to securely process credit card
 **Two places hold PayEngine credentials, both treat their values like passwords — don't share or paste them anywhere else:**
 
 1. **Pages → Make a Payment → edit → right-hand Settings panel → PayEngine Secret Key.**
-2. **Site Settings → PayEngine Public Key, PayEngine API Host, PayEngine Server API URL, PayEngine Merchant ID.** (Site Settings also has the **PayEngine Status** dropdown — Test mode / Live.)
+2. **Site Settings → PayEngine Public Key, PayEngine API Host, PayEngine Server API URL, PayEngine Merchant ID.** (Site Settings also has the **PayEngine Status** dropdown — Off / Test mode / Live.)
+
+**PayEngine Status is the on/off switch:**
+
+- **Off:** the payment page asks customers to call instead.
+- **Test mode:** only test keys work. No real card is ever charged.
+- **Live:** real cards are charged.
+
+The line under the dropdown tells you what payments are doing right now, and why if they're off.
 
 **To switch the site from test to real, live payments:**
-1. Log in to your actual PayEngine dashboard (not this site) and find your **live-mode** keys under API Keys — they start with `pk_live_` and `sk_live_`, not `pk_test_`/`sk_test_`.
-2. Paste the live secret key into the Make a Payment page's Secret Key field (above) and Update.
-3. Paste the live public key, API host, server API URL, and merchant ID into the four Site Settings fields above and Update. PayEngine's dashboard will tell you the correct host/API URL for live mode if they differ from sandbox.
-4. Only after both of those are saved, set **PayEngine Status** to **Live** and Update.
+1. Set **PayEngine Status** to **Off** and Update.
+2. Log in to your actual PayEngine dashboard (not this site) and find your **live-mode** keys under API Keys — they start with `pk_live_` and `sk_live_`, not `pk_test_`/`sk_test_`. Ask PayEngine support for the live API host and server API URL if the dashboard doesn't show them.
+3. Paste the live secret key into the Make a Payment page's Secret Key field (above) and Update.
+4. Paste the live public key, API host, server API URL, and merchant ID into the four Site Settings fields above and Update.
+5. Set **PayEngine Status** to **Live** and Update. The line under the dropdown should say "Payments are LIVE."
+6. Make one small real payment, check it in the PayEngine dashboard, and refund it there.
 
-Until step 4, the site keeps working exactly as before — nothing changes just from filling in the fields. Once "Live" is set with real `pk_live_`/`sk_live_` keys, real customer cards will be charged, so double-check everything before that last step. If anything's unclear, contact your developer rather than guessing.
+If the status and the keys don't match (for example, Live with a test key), payments stay off until you fix it. To stop online payments at any time, set the status to **Off**.
 
 ## Common Questions
 

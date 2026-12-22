@@ -8,11 +8,11 @@
       "name": "payengine_status",
       "type": "select",
       "choices": {
-        "placeholder": "Placeholder only",
+        "placeholder": "Off",
         "test": "Test mode",
         "live": "Live"
       },
-      "instructions": "Only switch to Live once the keys below are real live-mode keys from your PayEngine dashboard, not the pk_test_/sk_test_ ones."
+      "instructions": "Off = the payment page asks customers to call. Test mode = test keys only, no real charges. Live = real cards are charged."
     },
     {
       "key": "field_ndses_payengine_public_key",

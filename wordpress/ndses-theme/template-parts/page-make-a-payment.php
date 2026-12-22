@@ -5,6 +5,7 @@
         // Field ids, input names, data-payment-fields, .form-status, and the
         // submit button are what assets/js/theme.js (PayEngine) hooks into.
         ?>
+        <?php if (function_exists('ndses_payengine_config') && ndses_payengine_config()['enabled']) : ?>
         <form class="site-form payment-form" method="post" data-payengine-form novalidate>
             <h2><?php echo esc_html(ndses_sec('form', 'heading', 'make-a-payment')); ?></h2>
 
@@ -65,6 +66,12 @@
                 Submit Payment
             </button>
         </form>
+        <?php else : ?>
+        <div class="site-form payment-form">
+            <h2><?php echo esc_html(ndses_sec('form', 'heading', 'make-a-payment')); ?></h2>
+            <p>Online payments aren&rsquo;t available right now. Please call <a href="<?php echo esc_url(ndses_phone_href()); ?>"><?php echo esc_html(ndses_setting('phone')); ?></a> to pay your bill.</p>
+        </div>
+        <?php endif; ?>
 
         <aside class="quote-panel payment-aside">
             <h2><?php echo esc_html(ndses_sec('sidebar', 'heading', 'make-a-payment')); ?></h2>

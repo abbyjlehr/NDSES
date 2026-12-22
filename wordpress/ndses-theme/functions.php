@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('NDSES_THEME_VERSION', '3.8.4');
+define('NDSES_THEME_VERSION', '3.8.5');
 define('NDSES_THEME_DIR', get_template_directory());
 
 require_once NDSES_THEME_DIR . '/inc/data.php';
@@ -50,15 +50,11 @@ add_action('wp_enqueue_scripts', function () {
 
     $theme_deps = [];
     if (ndses_current_slug() === 'make-a-payment') {
-        // Falls back to the wp_option (set once via WP-CLI during initial
-        // setup) if the ACF Site Settings field is empty, so an existing
-        // deploy keeps working until someone re-enters the key through the
-        // new admin field.
-        $public_key = (function_exists('get_field') ? get_field('payengine_public_key', 'ndses-site-settings') : '') ?: get_option('ndses_payengine_public_key');
-        $host = (function_exists('get_field') ? get_field('payengine_host', 'ndses-site-settings') : '') ?: (get_option('ndses_payengine_host') ?: 'https://console.payengine.dev');
-
-        if ($public_key) {
-            wp_enqueue_script('payengine-securefields', $host . '/js/1.0.0/securefields.min.js?key=' . urlencode((string) $public_key), [], null, true);
+        // The NDSES CMS plugin decides whether payments are on (Site
+        // Settings -> PayEngine Status) and runs the charge itself.
+        $payengine = function_exists('ndses_payengine_config') ? ndses_payengine_config() : ['enabled' => false];
+        if ($payengine['enabled']) {
+            wp_enqueue_script('payengine-securefields', $payengine['host'] . '/js/1.0.0/securefields.min.js?key=' . urlencode($payengine['public_key']), [], null, true);
             $theme_deps[] = 'payengine-securefields';
         }
     }
