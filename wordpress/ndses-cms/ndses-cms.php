@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NDSES CMS Structure
  * Description: Registers NDSES custom post types, ACF options pages, and local field groups.
- * Version: 0.2.7
+ * Version: 0.2.8
  */
 
 if (!defined('ABSPATH')) {
@@ -556,15 +556,27 @@ function ndses_payengine_credentials(): ?array
     return $config['enabled'] ? array_intersect_key($config, array_flip(['secret', 'api_url', 'merchant_id'])) : null;
 }
 
-/** Show staff what the PayEngine Status setting is doing right now, on the setting itself. */
+/** Keep the PayEngine Status choices in code, so the labels match what the switch does. */
 add_filter('acf/load_field/name=payengine_status', function (array $field): array {
     $field['choices'] = ['placeholder' => 'Off', 'test' => 'Test mode', 'live' => 'Live'];
     $field['instructions'] = 'Off = the payment page asks customers to call. Test mode = test keys only, no real charges. Live = real cards are charged.';
-    if (is_admin() && !(function_exists('get_current_screen') && get_current_screen()?->post_type === 'acf-field-group')) {
-        $config = ndses_payengine_config();
-        $now = !$config['enabled'] ? 'Payments are OFF. ' . $config['reason'] : ($config['status'] === 'live' ? 'Payments are LIVE. Real cards are charged.' : 'Payments are in TEST mode. No real charges.');
-        $field['instructions'] .= '<br><strong>Right now: ' . esc_html($now) . '</strong>';
+
+    return $field;
+});
+
+/**
+ * Show staff what the setting is doing right now, on the setting itself.
+ * This has to be prepare_field (runs only when the field is drawn), not
+ * load_field: ndses_payengine_config() reads this same field, which would
+ * run load_field again and recurse until PHP dies.
+ */
+add_filter('acf/prepare_field/name=payengine_status', function ($field) {
+    if (!is_array($field)) {
+        return $field;
     }
+    $config = ndses_payengine_config();
+    $now = !$config['enabled'] ? 'Payments are OFF. ' . $config['reason'] : ($config['status'] === 'live' ? 'Payments are LIVE. Real cards are charged.' : 'Payments are in TEST mode. No real charges.');
+    $field['instructions'] .= '<br><strong>Right now: ' . esc_html($now) . '</strong>';
 
     return $field;
 });
